@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatSphere — WhatsApp-like Messenger</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div id="splash">
+        <h1>ChatSphere</h1>
+    </div>
+
+    <!-- App Root -->
+    <div id="app" role="application" aria-label="ChatSphere">
+        <!-- Top Bar -->
+        <div class="topbar">
+            <div class="title" id="headerTitle">Chats</div>
+            <div class="top-actions">
+                <button id="createGroupBtn" class="btn-icon" title="Create Group">👥</button>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div id="searchWrap">
+            <input id="search" placeholder="Search chats or contacts">
+        </div>
+
+        <!-- Pages Container -->
+        <div class="pages">
+            <!-- Chats Page -->
+            <div id="page-chats" class="page active">
+                <div class="chat-list" id="chatList"></div>
+            </div>
+
+            <!-- Status Page -->
+            <div id="page-status" class="page">
+                <div style="padding:12px">
+                    <div style="display:flex;align-items:center;justify-content:space-between">
+                        <div style="font-weight:700">My Status</div>
+                        <div>
+                            <button id="addStatusBtn" class="btn-icon" title="Add status">➕</button>
+                        </div>
+                    </div>
+                    <div class="status-grid" id="statusList"></div>
+                </div>
+            </div>
+
+            <!-- Calls Page -->
+            <div id="page-calls" class="page">
+                <div style="padding:12px">
+                    <div style="font-weight:700;margin-bottom:12px">Recent Calls</div>
+                    <div id="callList"></div>
+                </div>
+            </div>
+
+            <!-- Contacts Page -->
+            <div id="page-contacts" class="page">
+                <div class="contacts-header">
+                    <div style="font-weight:700">Contacts</div>
+                    <div class="contact-actions">
+                        <button id="syncContactsBtn" class="btn-icon" title="Sync Contacts">🔄</button>
+                        <button id="addContactBtn" class="btn-icon" title="Add Contact">➕</button>
+                    </div>
+                </div>
+                <div class="contacts-search">
+                    <input type="text" id="contactsSearch" placeholder="Search contacts...">
+                </div>
+                <div id="contactsList" class="chat-list"></div>
+            </div>
+
+            <!-- Settings Page -->
+            <div id="page-settings" class="page">
+                <div style="padding:12px">
+                    <div class="settings-card">
+                        <div class="settings-top">
+                            <img id="profilePic" src="https://randomuser.me/api/portraits/men/42.jpg" alt="Profile" />
+                            <div>
+                                <div id="profileName" style="font-weight:800">Your Name</div>
+                                <div id="profileStatus" style="color:var(--muted);font-size:13px">Hey there! I use ChatSphere</div>
+                                <div style="margin-top:8px">
+                                    <button id="editNameBtn" class="btn-icon" title="Edit name">✏️</button>
+                                    <button id="changePicBtn" class="btn-icon" title="Change profile picture">🖼️</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="settings-actions">
+                            <div class="setting-row" id="inviteRow">
+                                <div>Invite a friend</div>
+                                <div style="display:flex;gap:8px;align-items:center">
+                                    <img id="inviteDp" src="https://randomuser.me/api/portraits/women/65.jpg" alt="dp" style="width:40px;height:40px;border-radius:50%;cursor:pointer">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Section -->
+                    <div class="settings-card privacy-section">
+                        <div style="font-weight:700;margin-bottom:15px">Privacy</div>
+                        <div class="privacy-option">
+                            <div>Last Seen</div>
+                            <select id="lastSeenPrivacy">
+                                <option value="everyone">Everyone</option>
+                                <option value="contacts">My Contacts</option>
+                                <option value="nobody">Nobody</option>
+                            </select>
+                        </div>
+                        <div class="privacy-option">
+                            <div>Profile Photo</div>
+                            <select id="profilePhotoPrivacy">
+                                <option value="everyone">Everyone</option>
+                                <option value="contacts">My Contacts</option>
+                                <option value="nobody">Nobody</option>
+                            </select>
+                        </div>
+                        <div class="privacy-option">
+                            <div>Status</div>
+                            <select id="statusPrivacy">
+                                <option value="everyone">Everyone</option>
+                                <option value="contacts">My Contacts</option>
+                                <option value="nobody">Nobody</option>
+                            </select>
+                        </div>
+                        <div class="privacy-option">
+                            <div>Read Receipts</div>
+                            <select id="readReceiptsPrivacy">
+                                <option value="everyone">Everyone</option>
+                                <option value="contacts">My Contacts</option>
+                                <option value="nobody">Nobody</option>
+                            </select>
+                        </div>
+                        <div class="privacy-option">
+                            <div>Groups</div>
+                            <select id="groupsPrivacy">
+                                <option value="everyone">Everyone</option>
+                                <option value="contacts">My Contacts</option>
+                                <option value="nobody">Nobody</option>
+                            </select>
+                        </div>
+                        <div class="privacy-option">
+                            <div>Blocked Contacts</div>
+                            <button id="blockedContactsBtn" class="btn-icon" style="background:rgba(255,255,255,0.05)">👤</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav" role="navigation">
+            <div class="nav-item active" data-target="chats">
+                <div class="icon">💬</div>
+                <div class="label">Chats</div>
+            </div>
+            <div class="nav-item" data-target="status">
+                <div class="icon">📸</div>
+                <div class="label">Status</div>
+            </div>
+            <div class="nav-item" data-target="calls">
+                <div class="icon">📞</div>
+                <div class="label">Calls</div>
+            </div>
+            <div class="nav-item" data-target="contacts">
+                <div class="icon">👥</div>
+                <div class="label">Contacts</div>
+            </div>
+            <div class="nav-item" data-target="settings">
+                <div class="icon">⚙️</div>
+                <div class="label">Settings</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Window -->
+    <div class="chat-window" id="chatWindow" aria-hidden="true">
+        <div class="chat-header">
+            <button id="chatBack" class="btn-icon" title="Back">←</button>
+            <img id="chatAvatar" src="" class="avatar" alt="">
+            <div class="name" id="chatTitle">Contact</div>
+        </div>
+        <div class="messages" id="chatMessages"></div>
+        <div class="compose">
+            <button id="attachmentBtn" class="btn-icon" title="Attach">📎</button>
+            <button id="emojiBtn" class="btn-icon" title="Emoji">😊</button>
+            <input id="chatInput" placeholder="Message">
+            <button id="chatSend">➤</button>
+        </div>
+
+        <!-- Emoji Picker -->
+        <div class="emoji-picker" id="emojiPicker">
+            <div class="emoji-categories" id="emojiCategories"></div>
+            <div class="emoji-grid" id="emojiGrid"></div>
+        </div>
+
+        <!-- Attachment Picker -->
+        <div class="attachment-picker" id="attachmentPicker">
+            <div class="attachment-options">
+                <button class="attachment-option" data-type="camera">
+                    <div class="attachment-icon">📷</div>
+                    <span>Camera</span>
+                </button>
+                <button class="attachment-option" data-type="gallery">
+                    <div class="attachment-icon">🖼️</div>
+                    <span>Gallery</span>
+                </button>
+                <button class="attachment-option" data-type="document">
+                    <div class="attachment-icon">📄</div>
+                    <span>Document</span>
+                </button>
+                <button class="attachment-option" data-type="location">
+                    <div class="attachment-icon">📍</div>
+                    <span>Location</span>
+                </button>
+                <button class="attachment-option" data-type="contact">
+                    <div class="attachment-icon">👤</div>
+                    <span>Contact</span>
+                </button>
+                <button class="attachment-option" data-type="audio">
+                    <div class="attachment-icon">🎵</div>
+                    <span>Audio</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Camera Overlay -->
+    <div id="cameraOverlay" style="display:none">
+        <video id="cameraVideo" autoplay playsinline></video>
+        <div class="cam-bottom">
+            <button id="flipCam" class="btn-icon" title="Flip">🔁</button>
+            <button id="shutter" class="btn-icon" title="Capture" style="width:72px;height:72px;border-radius:50%;background:#fff;color:#000;font-size:22px">●</button>
+            <button id="closeCam" class="btn-icon" title="Close">✕</button>
+        </div>
+    </div>
+
+    <!-- Image Preview Modal -->
+    <div id="modal" style="position:fixed;inset:0;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;z-index:200">
+        <div style="width:92%;max-width:720px;max-height:90%;overflow:auto;position:relative">
+            <img id="modalImg" style="width:100%;height:auto;border-radius:12px;display:block" alt="">
+            <div style="position:absolute;top:12px;right:12px">
+                <button id="modalClose" class="btn-icon">✕</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Viewer -->
+    <div class="profile-viewer" id="profileViewer">
+        <div class="profile-content">
+            <img id="viewerProfilePic" class="profile-image" src="" alt="Profile">
+            <div id="viewerProfileName" class="profile-name"></div>
+            <div id="viewerProfileStatus" class="profile-status"></div>
+            <button id="closeProfileViewer" class="btn-icon" style="background:var(--accent);color:#000;padding:10px 20px;border-radius:20px;margin-top:20px">Close</button>
+        </div>
+    </div>
+
+    <!-- Group Creation Modal -->
+    <div class="modal" id="groupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Create New Group</div>
+                <button class="modal-close" id="closeGroupModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" class="modal-input" id="groupNameInput" placeholder="Group Name">
+                <div style="margin-bottom:15px;color:var(--muted);font-size:14px">
+                    Add participants from your contacts
+                </div>
+                <div id="groupParticipants" style="max-height:200px;overflow-y:auto;border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:10px">
+                    <!-- Participants will be added here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" id="cancelGroup">Cancel</button>
+                <button class="modal-btn primary" id="createGroup">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Details Modal -->
+    <div class="modal" id="contactDetailsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Contact Details</div>
+                <button class="modal-close" id="closeContactDetails">✕</button>
+            </div>
+            <div class="modal-body" style="text-align:center">
+                <img id="contactDetailImg" class="avatar" style="width:100px;height:100px;margin:0 auto 15px">
+                <div id="contactDetailName" style="font-size:20px;font-weight:bold;margin-bottom:5px"></div>
+                <div id="contactDetailPhone" style="color:var(--muted);margin-bottom:5px"></div>
+                <div id="contactDetailEmail" style="color:var(--muted);margin-bottom:15px"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn secondary" id="closeContactDetailsBtn">Close</button>
+                <button class="modal-btn primary" id="messageContactBtn">Message</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
